@@ -1,0 +1,8 @@
+<% if (erros && erros.length) { %>
+  <div class="aviso erro">
+    <strong>Corrija antes de salvar:</strong>
+    <ul>
+      <% erros.forEach((erro) => { %><li><%= erro %></li><% }) %>
+    </ul>
+  </div>
+<% } %>

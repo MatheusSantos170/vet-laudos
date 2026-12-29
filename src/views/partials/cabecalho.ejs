@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= titulo %> | vet-laudos</title>
+  <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+  <% if (usuario) { %>
+    <header class="topo">
+      <a class="marca" href="/">vet-laudos</a>
+      <nav>
+        <a href="/tutores">Tutores</a>
+        <a href="/animais">Animais</a>
+        <a href="/veterinarios">Veterinários</a>
+      </nav>
+      <form method="post" action="/sair" class="sair">
+        <span><%= usuario.nome %></span>
+        <button type="submit" class="botao secundario">Sair</button>
+      </form>
+    </header>
+  <% } %>
+  <main class="conteudo">
+    <% if (aviso) { %>
+      <p class="aviso <%= aviso.tipo %>"><%= aviso.texto %></p>
+    <% } %>

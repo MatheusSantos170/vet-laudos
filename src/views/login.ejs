@@ -1,0 +1,15 @@
+<%- include('partials/cabecalho') %>
+<section class="cartao login">
+  <h1>vet-laudos</h1>
+  <p>Entre com seu e-mail e senha.</p>
+  <form method="post" action="/login">
+    <label>E-mail
+      <input type="email" name="email" value="<%= email %>" required autofocus autocomplete="username">
+    </label>
+    <label>Senha
+      <input type="password" name="senha" required autocomplete="current-password">
+    </label>
+    <button type="submit" class="botao">Entrar</button>
+  </form>
+</section>
+<%- include('partials/rodape') %>
