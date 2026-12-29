@@ -1,0 +1,25 @@
+{
+  "name": "vet-laudos",
+  "version": "0.1.0",
+  "description": "Sistema web de laudos veterinários (estudo e portfólio): login e cadastros de tutores, animais e veterinários.",
+  "main": "src/server.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "criar-usuario": "node scripts/criar-usuario.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.2.3",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "mysql2": "^3.15.3"
+  }
+}

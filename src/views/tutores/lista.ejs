@@ -1,0 +1,33 @@
+<%- include('../partials/cabecalho') %>
+<div class="titulo-acoes">
+  <h1>Tutores</h1>
+  <a href="/tutores/novo" class="botao">Novo tutor</a>
+</div>
+<%- include('../partials/busca') %>
+<% if (!tutores.length) { %>
+  <p class="vazio">Nenhum tutor encontrado.</p>
+<% } else { %>
+  <table>
+    <thead>
+      <tr><th>Nome</th><th>Telefone</th><th>E-mail</th><th>Animais</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% tutores.forEach((t) => { %>
+        <tr>
+          <td><%= t.nome %></td>
+          <td><%= t.telefone || '-' %></td>
+          <td><%= t.email || '-' %></td>
+          <td><%= t.total_animais %></td>
+          <td class="acoes">
+            <a href="/tutores/<%= t.id %>/editar">Editar</a>
+            <form method="post" action="/tutores/<%= t.id %>/apagar"
+                  onsubmit="return confirm('Apagar este tutor?')">
+              <button type="submit" class="link perigo">Apagar</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+<%- include('../partials/rodape') %>

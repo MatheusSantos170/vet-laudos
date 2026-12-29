@@ -1,0 +1,33 @@
+<%- include('../partials/cabecalho') %>
+<div class="titulo-acoes">
+  <h1>Veterinários solicitantes</h1>
+  <a href="/veterinarios/novo" class="botao">Novo veterinário</a>
+</div>
+<%- include('../partials/busca') %>
+<% if (!veterinarios.length) { %>
+  <p class="vazio">Nenhum veterinário encontrado.</p>
+<% } else { %>
+  <table>
+    <thead>
+      <tr><th>Nome</th><th>CRMV</th><th>Clínica</th><th>Contato</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% veterinarios.forEach((v) => { %>
+        <tr>
+          <td><%= v.nome %></td>
+          <td><%= v.crmv %>-<%= v.uf_crmv %></td>
+          <td><%= v.clinica || '-' %></td>
+          <td><%= v.telefone || v.email || '-' %></td>
+          <td class="acoes">
+            <a href="/veterinarios/<%= v.id %>/editar">Editar</a>
+            <form method="post" action="/veterinarios/<%= v.id %>/apagar"
+                  onsubmit="return confirm('Apagar este veterinário?')">
+              <button type="submit" class="link perigo">Apagar</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+<%- include('../partials/rodape') %>

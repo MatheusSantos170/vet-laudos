@@ -1,0 +1,41 @@
+<%- include('../partials/cabecalho') %>
+<h1><%= titulo %></h1>
+<%- include('../partials/erros') %>
+<form method="post" action="<%= tutor.id ? `/tutores/${tutor.id}` : '/tutores' %>" class="cartao formulario">
+  <label>Nome *
+    <input name="nome" value="<%= tutor.nome || '' %>" required maxlength="120">
+  </label>
+  <label>CPF
+    <input name="cpf" value="<%= tutor.cpf || '' %>" maxlength="14" placeholder="000.000.000-00">
+  </label>
+  <label>Telefone
+    <input name="telefone" value="<%= tutor.telefone || '' %>" maxlength="20">
+  </label>
+  <label>E-mail
+    <input type="email" name="email" value="<%= tutor.email || '' %>" maxlength="160">
+  </label>
+  <label class="largo">Endereço
+    <input name="endereco" value="<%= tutor.endereco || '' %>" maxlength="255">
+  </label>
+  <div class="botoes largo">
+    <button type="submit" class="botao">Salvar</button>
+    <a href="/tutores">Cancelar</a>
+  </div>
+</form>
+
+<% if (tutor.id && typeof animais !== 'undefined') { %>
+  <div class="titulo-acoes">
+    <h2>Animais deste tutor</h2>
+    <a href="/animais/novo?tutor=<%= tutor.id %>" class="botao secundario">Adicionar animal</a>
+  </div>
+  <% if (!animais.length) { %>
+    <p class="vazio">Nenhum animal cadastrado.</p>
+  <% } else { %>
+    <ul class="lista-simples">
+      <% animais.forEach((a) => { %>
+        <li><a href="/animais/<%= a.id %>/editar"><%= a.nome %></a> (<%= a.especie %><%= a.raca ? `, ${a.raca}` : '' %>)</li>
+      <% }) %>
+    </ul>
+  <% } %>
+<% } %>
+<%- include('../partials/rodape') %>

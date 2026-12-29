@@ -1,0 +1,5 @@
+<form method="get" class="busca">
+  <input type="search" name="busca" value="<%= busca %>" placeholder="Buscar...">
+  <button type="submit" class="botao secundario">Buscar</button>
+  <% if (busca) { %><a href="?">Limpar</a><% } %>
+</form>

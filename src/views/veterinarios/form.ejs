@@ -1,0 +1,33 @@
+<%- include('../partials/cabecalho') %>
+<h1><%= titulo %></h1>
+<%- include('../partials/erros') %>
+<form method="post" action="<%= veterinario.id ? `/veterinarios/${veterinario.id}` : '/veterinarios' %>" class="cartao formulario">
+  <label class="largo">Nome *
+    <input name="nome" value="<%= veterinario.nome || '' %>" required maxlength="120">
+  </label>
+  <label>CRMV *
+    <input name="crmv" value="<%= veterinario.crmv || '' %>" required maxlength="20">
+  </label>
+  <label>UF do CRMV *
+    <select name="uf_crmv" required>
+      <option value="">Escolha...</option>
+      <% ufs.forEach((uf) => { %>
+        <option value="<%= uf %>" <%= veterinario.uf_crmv === uf ? 'selected' : '' %>><%= uf %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label class="largo">Clínica
+    <input name="clinica" value="<%= veterinario.clinica || '' %>" maxlength="120">
+  </label>
+  <label>Telefone
+    <input name="telefone" value="<%= veterinario.telefone || '' %>" maxlength="20">
+  </label>
+  <label>E-mail
+    <input type="email" name="email" value="<%= veterinario.email || '' %>" maxlength="160">
+  </label>
+  <div class="botoes largo">
+    <button type="submit" class="botao">Salvar</button>
+    <a href="/veterinarios">Cancelar</a>
+  </div>
+</form>
+<%- include('../partials/rodape') %>
