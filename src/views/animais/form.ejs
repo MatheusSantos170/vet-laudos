@@ -1,0 +1,50 @@
+<%- include('../partials/cabecalho') %>
+<h1><%= titulo %></h1>
+<%- include('../partials/erros') %>
+<% if (!tutores.length) { %>
+  <p class="aviso erro">Cadastre um tutor antes. <a href="/tutores/novo">Novo tutor</a></p>
+<% } %>
+<form method="post" action="<%= animal.id ? `/animais/${animal.id}` : '/animais' %>" class="cartao formulario">
+  <label class="largo">Tutor *
+    <select name="tutor_id" required>
+      <option value="">Escolha...</option>
+      <% tutores.forEach((t) => { %>
+        <option value="<%= t.id %>" <%= Number(animal.tutor_id) === t.id ? 'selected' : '' %>><%= t.nome %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label>Nome *
+    <input name="nome" value="<%= animal.nome || '' %>" required maxlength="80">
+  </label>
+  <label>Espécie *
+    <input name="especie" list="especies" value="<%= animal.especie || '' %>" required maxlength="40">
+    <datalist id="especies">
+      <% especies.forEach((e) => { %><option value="<%= e %>"><% }) %>
+    </datalist>
+  </label>
+  <label>Raça
+    <input name="raca" value="<%= animal.raca || '' %>" maxlength="80">
+  </label>
+  <fieldset>
+    <legend>Sexo *</legend>
+    <label class="inline"><input type="radio" name="sexo" value="M" <%= animal.sexo === 'M' ? 'checked' : '' %> required> Macho</label>
+    <label class="inline"><input type="radio" name="sexo" value="F" <%= animal.sexo === 'F' ? 'checked' : '' %>> Fêmea</label>
+  </fieldset>
+  <fieldset class="largo">
+    <legend>Idade * (preencha a data <em>ou</em> a idade aproximada)</legend>
+    <label class="inline">Data de nascimento
+      <input type="date" name="data_nascimento" value="<%= animal.data_nascimento || '' %>">
+    </label>
+    <label class="inline">Anos
+      <input type="number" name="idade_anos" min="0" max="60" value="<%= animal.idade_anos ?? '' %>">
+    </label>
+    <label class="inline">Meses
+      <input type="number" name="idade_meses_resto" min="0" max="11" value="<%= animal.idade_meses_resto ?? '' %>">
+    </label>
+  </fieldset>
+  <div class="botoes largo">
+    <button type="submit" class="botao">Salvar</button>
+    <a href="/animais">Cancelar</a>
+  </div>
+</form>
+<%- include('../partials/rodape') %>
