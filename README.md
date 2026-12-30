@@ -1,8 +1,26 @@
 # vet-laudos
 
-Sistema web para um laboratório veterinário organizar seus cadastros e, nas próximas etapas, emitir laudos de exames.
+Sistema web para um laboratório veterinário organizar tutores, animais e veterinários solicitantes, e, nas próximas etapas, emitir laudos de exames comparando os resultados com valores de referência por espécie e idade.
 
-Projeto de estudo e portfólio, feito em **Node.js + Express + MySQL**.
+**Tecnologias:** Node.js, Express 5, MySQL, EJS, bcrypt, sessões com cookie protegido e testes com `node:test`.
+
+![Tela inicial com o total de tutores, animais e veterinários](docs/prints/inicio.png)
+
+| Lista de animais | Cadastro de animal |
+|---|---|
+| ![Lista de animais com busca, idade calculada e tutor](docs/prints/animais.png) | ![Formulário de novo animal com idade por data ou aproximada](docs/prints/novo-animal.png) |
+
+![Lista de tutores](docs/prints/tutores.png)
+
+*Os prints usam os dados de exemplo de `database/dados-exemplo.sql`. Todos são inventados.*
+
+## Destaques técnicos
+
+- **Segurança no login:** senha com hash bcrypt, cookie `httpOnly` e `sameSite`, e a mesma mensagem de erro para e-mail ou senha errados.
+- **Proteção contra SQL injection e XSS:** consultas com parâmetros (`?`) e telas que escapam o texto.
+- **Regras no banco:** chave estrangeira que impede apagar um tutor com animais e CRMV único por estado.
+- **Código organizado por camadas:** rotas, validação, models (o único lugar com SQL) e telas, parecido com MVC.
+- **Validação testada:** CPF, CRMV e idade do animal, com testes automáticos que não precisam do banco.
 
 ## O que já funciona (etapa 1)
 
@@ -49,6 +67,12 @@ mysql -u root -p < database/schema.sql
 ```
 
 Ou pelo **MySQL Workbench**: abra o arquivo (File > Open SQL Script) e clique no raio ⚡ para executar.
+
+Quer ver o sistema com dados? Rode também os dados de exemplo (todos inventados):
+
+```bash
+mysql -u root -p vet_laudos < database/dados-exemplo.sql
+```
 
 ### 4. Criar o arquivo `.env`
 
@@ -104,7 +128,9 @@ Os testes conferem as validações (CPF, idade do animal, CRMV...) e não precis
 ```
 vet-laudos/
 ├── database/
-│   └── schema.sql          # cria o banco e as tabelas
+│   ├── schema.sql          # cria o banco e as tabelas
+│   └── dados-exemplo.sql   # dados inventados para testar
+├── docs/prints/           # prints das telas usados no README
 ├── public/
 │   └── css/estilo.css      # aparência das telas
 ├── scripts/
